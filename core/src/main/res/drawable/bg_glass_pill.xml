@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Градиент создает эффект глубины стекла -->
+    <gradient
+        android:startColor="#661F1F1F"
+        android:centerColor="#332B2B2B"
+        android:endColor="#4DFFFFFF"
+        android:angle="135" />
+
+    <corners android:radius="100dp" />
+
+
+</shape>
