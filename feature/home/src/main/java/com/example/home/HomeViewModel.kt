@@ -2,16 +2,23 @@ package com.example.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.core.CourseApi
 import com.example.core.CourseData
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import com.example.core.CourseRepository // Импортируем репозиторий
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
-class HomeViewModel(private val api: CourseApi) : ViewModel() { // Зависим от API
+class HomeViewModel(private val repository: CourseRepository) : ViewModel() {
 
-    private val _courses = MutableStateFlow<List<CourseData>>(emptyList())
-    val courses: StateFlow<List<CourseData>> = _courses
+    private val _remoteCourses = MutableStateFlow<List<CourseData>>(emptyList())
+
+    val courses: StateFlow<List<CourseData>> = combine(
+        _remoteCourses,
+        repository.getLocalFavorites()
+    ) { remote, local ->
+        remote.map { course ->
+            course.copy(hasLike = local.any { it.id == course.id })
+        }
+    }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
@@ -24,8 +31,8 @@ class HomeViewModel(private val api: CourseApi) : ViewModel() { // Зависи�
         viewModelScope.launch {
             _isLoading.value = true
             try {
-                val response = api.getCourses()
-                _courses.value = response.courses
+                val response = repository.getRemoteCourses()
+                _remoteCourses.value = response.courses
             } catch (e: Exception) {
                 e.printStackTrace()
             } finally {
@@ -35,6 +42,6 @@ class HomeViewModel(private val api: CourseApi) : ViewModel() { // Зависи�
     }
 
     fun sortCoursesByDate() {
-        _courses.value = _courses.value.sortedByDescending { it.publishDate }
+        _remoteCourses.value = _remoteCourses.value.sortedByDescending { it.publishDate }
     }
 }

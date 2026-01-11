@@ -3,6 +3,7 @@ package com.example.home
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
@@ -41,7 +42,7 @@ class HomeScreenActivity : AppCompatActivity() {
         setContentView(R.layout.activity_home_screen)
 
         val mainRoot = findViewById<ConstraintLayout>(R.id.mainRoot)
-        val bottomNav = findViewById<LinearLayout>(R.id.bottomNavigation)
+        val favoritesButton = findViewById<LinearLayout>(R.id.favorites)
         val recyclerView = findViewById<RecyclerView>(R.id.coursesRecyclerView)
         val progressBar = findViewById<ProgressBar>(R.id.progressBar)
         val sortTextView = findViewById<android.widget.TextView>(R.id.sortText)
@@ -67,6 +68,14 @@ class HomeScreenActivity : AppCompatActivity() {
             viewModel.sortCoursesByDate()
 
             android.widget.Toast.makeText(this, "Список отсортирован", android.widget.Toast.LENGTH_SHORT).show()
+        }
+
+        favoritesButton.setOnClickListener {
+            val intent = Intent(this, FavoritesActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            }
+            startActivity(intent)
+
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(mainRoot) { view, windowInsets ->

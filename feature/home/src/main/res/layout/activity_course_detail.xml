@@ -245,6 +245,7 @@
 
         <!-- ГЛАВНАЯ -->
         <LinearLayout
+            android:id="@+id/home_liner"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -256,6 +257,7 @@
                 android:layout_height="32dp">
 
                 <ImageView
+                    android:id="@+id/home"
                     android:layout_width="64dp"
                     android:layout_height="32dp"
                     android:background="@drawable/bg_active_nav"
@@ -266,6 +268,7 @@
             </FrameLayout>
 
             <TextView
+                android:id="@+id/home_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -276,6 +279,7 @@
 
         <!-- ИЗБРАННОЕ -->
         <LinearLayout
+            android:id="@+id/favorites"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -283,7 +287,7 @@
             android:orientation="vertical">
 
             <ImageView
-                android:id="@+id/favorites"
+                android:id="@+id/favorites_icon"
                 android:layout_width="64dp"
                 android:layout_height="32dp"
                 android:paddingVertical="4dp"
@@ -291,6 +295,7 @@
                 app:tint="#FFFFFF" />
 
             <TextView
+                android:id="@+id/favorites_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
